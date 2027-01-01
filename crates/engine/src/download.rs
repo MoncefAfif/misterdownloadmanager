@@ -5036,6 +5036,12 @@ async fn run_resume_inner(
         && !crate::docs::exists(&part)
         && crate::docs::len(&saved.dest).is_ok_and(|n| n == saved.size)
     {
+        {
+            // How far the check is, is shown of the size (`Shared::snapshot`).
+            let mut v = shared.view.lock().unwrap();
+            v.file = Some(saved.dest.clone());
+            v.size = Some(saved.size);
+        }
         check_file(&shared, saved.dest.clone(), checksum.as_ref()).await?;
         let _ = std::fs::remove_file(&state_file);
         shared.set_state(State::Completing);

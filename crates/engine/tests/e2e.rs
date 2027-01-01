@@ -3379,15 +3379,14 @@ async fn resume_after_the_final_rename_checks_the_checksum_before_removing_state
     saved.checksum = Some(sha256_of(13, 2 << 20));
     saved.write(&state).unwrap();
     std::fs::write(&saved.dest, generated(14, 2 << 20)).unwrap();
-    let err = Download::resume(state.clone(), Default::default(), fast_opts())
-        .unwrap()
-        .wait()
-        .await
-        .unwrap_err();
+    let mut dl = Download::resume(state.clone(), Default::default(), fast_opts()).unwrap();
+    let err = dl.wait_mut().await.unwrap_err();
     assert!(
         matches!(err, mdm_engine::Error::ChecksumMismatch(_)),
         "{err}"
     );
+    // The check's progress is shown of this size.
+    assert_eq!(dl.snapshot().size, Some(saved.size));
     assert!(state.exists());
     assert_eq!(content_len(&saved.dest, 14), Some(saved.size));
 
