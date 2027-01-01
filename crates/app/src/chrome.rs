@@ -5950,9 +5950,11 @@ mod tests {
     fn menu_arrows_follow_the_layout() {
         use super::PopupResult;
         use egui::Key::{ArrowLeft, ArrowRight, Enter};
+        // Named here, not in the entries: the text catalog takes a literal there for the app's.
+        let [more, child, next] = ["more", "child", "next"];
         let entries = [
-            MenuEntry::Sub("More", true, vec![MenuEntry::Item("Child", 1, true, false)]),
-            MenuEntry::Item("Next", 2, true, false),
+            MenuEntry::Sub(more, true, vec![MenuEntry::Item(child, 1, true, false)]),
+            MenuEntry::Item(next, 2, true, false),
         ];
         for (rtl, back, forward) in [
             (true, ArrowRight, ArrowLeft),
