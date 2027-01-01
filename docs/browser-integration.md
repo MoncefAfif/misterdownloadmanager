@@ -16,6 +16,8 @@ Browser integration has two parts: a small helper program that the browser talks
 2. Add the extension to each browser you use, as below: Firefox and Edge from their own add-ons stores, the others from the Chrome Web Store. On the first start this is a step of the setup window. Until a browser's extension has reached MDM, MDM's **Add Mister Download Manager to your browser** window opens at each later start: it lists the browsers it found, and **Add the extension** opens the store's page in that browser. **Install it by hand** opens the steps for loading it without the store; **Don't ask again** stops the window.
 
 ![Add Mister Download Manager to your browser: each browser found, with a button to its store page](images/help/browser-offer.webp)
+
+On Windows, if MDM is installed for everyone and you can't update a missing or outdated browser registration file in Program Files, setting up the helper for yourself saves a copy in your MDM data folder. Other users keep their own settings.
 *MDM's own window opens each browser's store page for you.*
 
 ### Firefox
